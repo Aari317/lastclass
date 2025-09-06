@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Rate My Vibe - Spotify Personality Generator</title>
+    <style>
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes inputFocusGlow {
+            0%, 100% {
+                box-shadow: 0 0 5px 0 rgba(197, 127, 138, 0);
+            }
+            50% {
+                box-shadow: 0 0 10px 3px rgba(197, 127, 138, 0.7);
+            }
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #f9f5f7; /* soft pastel pink */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Sparkle emojis floating softly */
+        .sparkle {
+            position: absolute;
+            font-size: 16px;
+            color: #ffc2dc;
+            animation: sparkleFloat 4s linear infinite;
+            user-select: none;
+            pointer-events: none;
+        }
+        .sparkle:nth-child(1) { left: 15%; top: 90%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { left: 35%; top: 95%; animation-delay: 1.5s; }
+        .sparkle:nth-child(3) { left: 55%; top: 88%; animation-delay: 2.5s; }
+        .sparkle:nth-child(4) { left: 75%; top: 92%; animation-delay: 3.7s; }
+
+        @keyframes sparkleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(15px) scale(0.7);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-15px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.7);
+            }
+        }
+
+        form {
+            background-color: #fff;
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(197, 127, 138, 0.3);
+            width: 520px;
+            animation: fadeInDown 0.8s ease forwards;
+            z-index: 1;
+            position: relative;
+        }
+
+        h1 {
+            text-align: center;
+            color: #b1536a; /* muted rose */
+            margin-bottom: 40px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 2px rgba(210, 180, 190, 0.6);
+        }
+
+        .input-pair {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .input-pair > div {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 8px;
+            color: #8c7c82;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input[type="text"] {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1.5px solid #d8c8cf;
+            font-size: 16px;
+            transition: border-color 0.3s ease, box-shadow 0.6s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #c57f8a;
+            animation: inputFocusGlow 2s infinite;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 50px;
+            background-color: #c57f8a;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(197, 127, 138, 0.5);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            user-select: none;
+        }
+
+        button:hover {
+            background-color: #a35d6a;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sparkles -->
+    <div class="sparkle">✨</div>
+    <div class="sparkle">✨</div>
+    <div class="sparkle">✨</div>
+    <div class="sparkle">✨</div>
+
+    <form th:action="@{/result}" method="post" th:object="${vibe}">
+        <h1>Rate My Vibe</h1>
+        
+        <div class="input-pair">
+            <div>
+                <label for="song1">Song 1</label>
+                <input type="text" id="song1" th:field="*{song1}" placeholder="Enter song title" required />
+            </div>
+            <div>
+                <label for="artist1">Artist 1</label>
+                <input type="text" id="artist1" th:field="*{artist1}" placeholder="Enter artist name" required />
+            </div>
+        </div>
+        
+        <div class="input-pair">
+            <div>
+                <label for="song2">Song 2</label>
+                <input type="text" id="song2" th:field="*{song2}" placeholder="Enter song title" required />
+            </div>
+            <div>
+                <label for="artist2">Artist 2</label>
+                <input type="text" id="artist2" th:field="*{artist2}" placeholder="Enter artist name" required />
+            </div>
+        </div>
+        
+        <div class="input-pair">
+            <div>
+                <label for="song3">Song 3</label>
+                <input type="text" id="song3" th:field="*{song3}" placeholder="Enter song title" required />
+            </div>
+            <div>
+                <label for="artist3">Artist 3</label>
+                <input type="text" id="artist3" th:field="*{artist3}" placeholder="Enter artist name" required />
+            </div>
+        </div>
+
+        <button type="submit">Get My Vibe</button>
+    </form>
+</body>
+</html>

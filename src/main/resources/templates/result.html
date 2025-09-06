@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Your Spotify Vibe</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #fff5f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #b1536a;
+        }
+
+        .feed-container {
+            max-height: 500px;
+            overflow-y: auto;
+            border: 2px solid #c57f8a;
+            border-radius: 20px;
+            padding: 20px;
+            background-color: #ffffff;
+            box-shadow: 0 6px 15px rgba(197, 127, 138, 0.3);
+        }
+
+        .vibe-box {
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 18px;
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(210, 180, 190, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .vibe-box:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 18px rgba(210, 180, 190, 0.7);
+        }
+
+        .vibe-name {
+            font-size: 20px;
+            font-weight: 900;
+            padding: 10px;
+            border-radius: 12px;
+            color: white;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .vibe-box ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            margin: 10px 0;
+            color: #8c7c82;
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        .vibe-box ul li {
+            margin-bottom: 4px;
+        }
+
+        .vibe-box p.description {
+            font-size: 16px;
+            color: #5f5157;
+            line-height: 1.4;
+            margin: 8px 0 12px 0;
+        }
+
+        .love-button {
+            background-color: #ffcce5;
+            border: none;
+            color: #d9337c;
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .love-button:hover {
+            background-color: #fdaecf;
+        }
+
+        .love-count {
+            display: inline-block;
+            font-size: 14px;
+            color: #aa446e;
+            font-weight: bold;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 18px;
+            color: #c0577d;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .feed-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .feed-container::-webkit-scrollbar-thumb {
+            background-color: #c57f8a;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💖 Scroll Through the Vibe Feed 💖</h1>
+
+    <div class="feed-container" th:if="${allVibes}">
+        <div th:each="pastVibe, iterStat : ${allVibes}">
+            <div class="vibe-box">
+                <div class="vibe-name" th:style="'background-color:' + ${pastVibe.color}">
+                    <span th:text="${pastVibe.vibeName}">Vibe Name</span>
+                </div>
+
+                <ul>
+                    <li><strong>Song 1:</strong> <span th:text="${pastVibe.song1}"></span> — <em th:text="${pastVibe.artist1}"></em></li>
+                    <li><strong>Song 2:</strong> <span th:text="${pastVibe.song2}"></span> — <em th:text="${pastVibe.artist2}"></em></li>
+                    <li><strong>Song 3:</strong> <span th:text="${pastVibe.song3}"></span> — <em th:text="${pastVibe.artist3}"></em></li>
+                </ul>
+
+                <p class="description" th:text="${pastVibe.vibeDescription}"></p>
+
+                <button class="love-button" th:attr="data-index=${iterStat.index}">❤️ Love!</button>
+                <span class="love-count" th:id="'love-count-' + ${iterStat.index}" th:text="${pastVibe.loveCount} + ' loves'"></span>
+            </div>
+        </div>
+    </div>
+
+    <a href="/">Try Again ✨</a>
+
+    <script>
+        document.querySelectorAll('.love-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const index = button.getAttribute('data-index');
+                fetch('/love', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: 'index=' + index
+                })
+                .then(response => response.text())
+                .then(newCount => {
+                    document.getElementById('love-count-' + index).innerText = newCount + ' loves';
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
